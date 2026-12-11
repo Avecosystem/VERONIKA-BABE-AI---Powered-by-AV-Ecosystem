@@ -17,8 +17,8 @@
 ### 🔧 **Technical Implementation:**
 
 **Backend (Python + Flask):**
-- API Key: `AIzaSyAHDyynI_EveM7Aic2gVleGv9JBJebARNU` ✅ WORKING
-- Model: Gemini 1.5 Flash (latest compatible version)
+- API Key: read from the `GEMINI_API_KEY` environment variable (never committed) ✅
+- Model: Gemini 1.5 Flash (latest compatible version), override with `GEMINI_MODEL`
 - Framework: Flask 2.3.3
 - Endpoints: `/`, `/chat`, `/health`, `/clear_chat`, `/export_chat`
 

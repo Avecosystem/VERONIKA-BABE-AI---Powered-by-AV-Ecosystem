@@ -501,34 +501,24 @@
                 this.loadingIndicator.classList.add('active');
 
                 try {
-                    // Direct API call to Gemini
-                    const API_KEY = 'AIzaSyAHDyynI_EveM7Aic2gVleGv9JBJebARNU';
-                    const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${API_KEY}`;
-                    
-                    const requestBody = {
-                        contents: [{
-                            parts: [{
-                                text: `You are VERONIKA, a helpful and engaging BABE AI chatbot powered by the AV Ecosystem. You should be friendly, informative, and provide helpful responses. User message: ${message}`
-                            }]
-                        }]
-                    };
-
-                    const response = await fetch(API_URL, {
+                    // The request goes through our own backend so the API
+                    // credential stays on the server and is never shipped to
+                    // the browser.
+                    const response = await fetch('/chat', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
                         },
-                        body: JSON.stringify(requestBody)
+                        body: JSON.stringify({ message: message })
                     });
 
                     const data = await response.json();
-                    
+
                     // Hide loading
                     this.loadingIndicator.classList.remove('active');
 
-                    if (response.ok && data.candidates && data.candidates[0]) {
-                        const botResponse = data.candidates[0].content.parts[0].text;
-                        this.addMessage(botResponse, 'bot');
+                    if (response.ok && data.response) {
+                        this.addMessage(data.response, 'bot');
                         this.updateApiStatus(true);
                     } else {
                         console.error('API Error:', data);

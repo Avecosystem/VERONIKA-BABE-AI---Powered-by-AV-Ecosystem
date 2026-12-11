@@ -3,17 +3,31 @@
 Simple test script to verify VERONIKA API functionality
 """
 
-import google.generativeai as genai
+import os
+import sys
 
-# Configure API key
-API_KEY = "AIzaSyAHDyynI_EveM7Aic2gVleGv9JBJebARNU"
+import google.generativeai as genai
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# The credential is read from the environment and is never stored in this
+# repository. Copy .env.example to .env and add your key before running.
+API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+if not API_KEY:
+    sys.exit(
+        "GEMINI_API_KEY is not set. Copy .env.example to .env, add your key, "
+        "and run this script again."
+    )
 genai.configure(api_key=API_KEY)
+
+MODEL_NAME = os.environ.get("GEMINI_MODEL", "gemini-1.5-flash")
 
 def test_gemini_api():
     """Test the Gemini API connection and basic functionality"""
     try:
         # Initialize the model
-        model = genai.GenerativeModel('gemini-1.5-flash')
+        model = genai.GenerativeModel(MODEL_NAME)
         
         # Test simple generation
         print("🔍 Testing Gemini API Connection...")
@@ -31,7 +45,7 @@ def test_gemini_api():
 def test_conversation():
     """Test a simple conversation flow"""
     try:
-        model = genai.GenerativeModel('gemini-1.5-flash')
+        model = genai.GenerativeModel(MODEL_NAME)
         
         print("\n💬 Testing Conversation Flow...")
         

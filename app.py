@@ -3,15 +3,27 @@ import google.generativeai as genai
 import os
 from datetime import datetime
 import json
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
-# Configure Gemini API
-GEMINI_API_KEY = "AIzaSyAHDyynI_EveM7Aic2gVleGv9JBJebARNU"
+# Configure Gemini API.
+#
+# The credential is read from the environment and is never stored in this
+# repository. A local `.env` file is picked up by python-dotenv; in production
+# set the variable in the platform's secret manager.
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+if not GEMINI_API_KEY:
+    raise RuntimeError(
+        "GEMINI_API_KEY is not set. Copy .env.example to .env, add your key, "
+        "and restart the application."
+    )
 genai.configure(api_key=GEMINI_API_KEY)
 
 # Initialize the Gemini model
-model = genai.GenerativeModel('gemini-1.5-flash')
+model = genai.GenerativeModel(os.environ.get("GEMINI_MODEL", "gemini-1.5-flash"))
 
 # Store conversation history
 conversation_history = []

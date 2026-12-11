@@ -53,9 +53,14 @@ const ANTHROPIC_CONFIG = {
 };
 
 // Google Gemini Configuration
+//
+// Note: the browser never talks to a model provider directly. Requests go to
+// this application's own backend (`/chat`), which holds the credential
+// server-side. Do not put a real API key in this file — it ships to every
+// visitor.
 const GEMINI_CONFIG = {
-    endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=AIzaSyAHDyynI_EveM7Aic2gVleGv9JBJebARNU',
-    apiKey: 'AIzaSyAHDyynI_EveM7Aic2gVleGv9JBJebARNU',
+    endpoint: '/chat',
+    apiKey: '',
     headers: {
         'Content-Type': 'application/json'
     }
